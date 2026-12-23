@@ -49,9 +49,9 @@ h1{margin:0 6px 0 2px}button:focus-visible,input:focus-visible,select:focus-visi
 .who{display:flex;gap:10px;align-items:center;margin:6px 0}.who img{width:36px;height:36px;border-radius:50%;flex:none}.who span{flex:1;min-width:0;overflow-wrap:anywhere}.who small{display:block;color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 #gate{position:absolute;inset:0;z-index:10;display:grid;place-items:center;overflow:auto;padding:16px;background:radial-gradient(ellipse at 50% 35%,#171b42,#05060f 70%)}#gate[hidden]{display:none}#gate form{width:360px;max-width:100%;background:rgba(14,16,36,.95);border:1px solid var(--line);border-radius:16px;padding:22px}#gate h2{font-size:22px;margin:0 0 14px}#gate label{display:block;font-size:13px;color:var(--muted);margin:14px 0 4px}#gate select,#gate input{width:100%;min-height:44px;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}#gate .btn{width:100%;min-height:44px;margin-top:16px}#gate p{font-size:13px;color:var(--muted);margin:12px 0 0}#gate .er{color:var(--c1)}
 body.gated header>:not(.brand){visibility:hidden}
-body.ro #add,body.ro #tadd,body.ro #tren,body.ro #panel :is(#del,#at,#nt,#as,#ns,#t1,#t2,#t3,.x){display:none}body.ro #panel :disabled{opacity:1;-webkit-text-fill-color:var(--text);cursor:default}
+.soc{color:var(--c1);margin-left:8px}body.tec #tadd,body.tec #tren{display:none}body.ro #add,body.ro #tadd,body.ro #tren,body.ro #panel :is(#del,#at,#nt,#as,#ns,#t1,#t2,#t3,.x){display:none}body.ro #panel :disabled{opacity:1;-webkit-text-fill-color:var(--text);cursor:default}
 #auth{position:absolute;inset:0;z-index:10;display:grid;place-items:center;overflow:auto;padding:16px;background:radial-gradient(ellipse at 50% 35%,#171b42,#05060f 70%)}#auth[hidden]{display:none}#auth form{width:360px;max-width:100%;background:rgba(14,16,36,.95);border:1px solid var(--line);border-radius:16px;padding:22px}#auth h2{font-size:22px;margin:0 0 14px}#auth label{display:block;font-size:13px;color:var(--muted);margin:14px 0 4px}#auth select,#auth input{width:100%;min-height:44px;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}#auth .btn{width:100%;min-height:44px;margin-top:16px}#auth p{font-size:13px;color:var(--muted);margin:12px 0 0}#auth .er{color:var(--c1)}
-.lk{background:none;border:0;padding:4px 0;color:var(--c2);cursor:pointer;text-decoration:underline;font-size:14px}#cfg section input,#cfg section select{min-height:40px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}#cfg section input{width:100%}#cfg section label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}#cfg .er{color:var(--c1)}
+.lk{background:none;border:0;padding:4px 0;color:var(--c2);cursor:pointer;text-decoration:underline;font-size:14px}#cfg section input,#cfg section select{min-height:40px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}#cfg section input,#cfg section select{width:100%}#cfg section label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}#cfg .er{color:var(--c1)}
 </style>
 </head>
 <body>
@@ -130,7 +130,7 @@ for(const id in refs){if(id=="rings")continue;const p=by(id),r=refs[id],q=pos(p)
 if(r.line){const t=pos(by(p.parent));r.line.setAttribute("x1",t.x);r.line.setAttribute("y1",t.y);r.line.setAttribute("x2",q.x);r.line.setAttribute("y2",q.y)}}}
 svg.addEventListener("pointerdown",e=>{pan={sx:e.clientX,sy:e.clientY,vx:V.x,vy:V.y};svg.setPointerCapture(e.pointerId)});
 svg.addEventListener("pointermove",e=>{
-if(drag){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>5)drag.moved=true;if(stop)drag.moved=false;if(!drag.moved)return;
+if(drag){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>5)drag.moved=true;if(fora())drag.moved=false;if(!drag.moved)return;
 const p=drag.p,w=W(e);
 if(mae(p)){const tp=pos(mae(p)),dy=(w.y-tp.y)/TILT,d=Math.hypot(w.x-tp.x,dy);p.ang=Math.atan2(dy,w.x-tp.x);let b=0;RAD.forEach((r,i)=>{if(Math.abs(r-d)<Math.abs(RAD[b]-d))b=i});p.urgency=b;const t=dropT(p,w);S.projects.forEach(m=>{const r=refs[m.id];if(r&&!m.parent)r.g.style.filter=t&&t.id==m.id?"brightness(1.8)":""})}else{p.x=w.x;p.y=w.y}
 update()}
@@ -150,7 +150,7 @@ const ob=document.getElementById("orb");ob.onclick=()=>{S.orbit=!S.orbit;save();
 (function loop(){if(S.orbit&&!drag&&sel){const a=root(by(sel)||{});if(a&&a.id)kids(a).forEach(p=>p.ang+=.0015/(1+p.urgency*.6));update()}requestAnimationFrame(loop)})();
 /* técnicos */
 const T=document.getElementById("tabs");
-let tlo=false;function tabs(){const t0=curT();T.innerHTML=ren?`<input class="tabin" id="ti" value="${esc(t0.name)}">`:`<button class="tab on" id="tcur">👤 ${esc(t0.name)} ▾</button>`+(tlo?`<div id="tl">${S.techs.map(t=>{const n=S.projects.filter(p=>p.tech==t.id&&!p.parent).length;return`<div class="ti${t.id==S.tech?" on":""}" data-t="${t.id}">${esc(t.name)} <small>${n}${t==mineT()?" · eu":""}</small></div>`}).join("")}<div class="ti" id="tadd">+ Novo técnico</div><div class="ti" id="tren">✎ Mudar nome do atual</div></div>`:"");const ti=document.getElementById("ti");if(ti){ti.focus();ti.select();const done=ok=>{if(!ren)return;ren=false;if(ok&&ti.value.trim())curT().name=ti.value.trim();save();tabs()};ti.onkeydown=e=>{if(e.key=="Enter")done(true);if(e.key=="Escape")done(false)};ti.onblur=()=>done(true)}}
+let tlo=false;function tabs(){roC();const t0=curT();T.innerHTML=ren?`<input class="tabin" id="ti" value="${esc(t0.name)}">`:`<button class="tab on" id="tcur">👤 ${esc(t0.name)} ▾</button>`+(limT!=null&&!stop&&fora()?`<small class="soc">Só consulta</small>`:"")+(tlo?`<div id="tl">${S.techs.map(t=>{const n=S.projects.filter(p=>p.tech==t.id&&!p.parent).length;return`<div class="ti${t.id==S.tech?" on":""}" data-t="${t.id}">${esc(t.name)} <small>${n}${t==mineT()?" · eu":""}</small></div>`}).join("")}<div class="ti" id="tadd">+ Novo técnico</div><div class="ti" id="tren">✎ Mudar nome do atual</div></div>`:"");const ti=document.getElementById("ti");if(ti){ti.focus();ti.select();const done=ok=>{if(!ren)return;ren=false;if(ok&&ti.value.trim())curT().name=ti.value.trim();save();tabs()};ti.onkeydown=e=>{if(e.key=="Enter")done(true);if(e.key=="Escape")done(false)};ti.onblur=()=>done(true)}}
 T.onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-t],#tadd,#tren,#tcur");if(!b)return;if(b.id=="tcur"){tlo=!tlo;tabs();return}tlo=false;if(b.id=="tadd"){const id=Date.now();S.techs.push({id,name:"Técnico "+(S.techs.length+1)});switchT(id);ren=true;tabs()}else if(b.id=="tren"){ren=true;tabs()}else switchT(+b.dataset.t)};document.addEventListener("click",()=>{if(tlo){tlo=false;tabs()}});
 function tabsOld(){T.innerHTML=S.techs.map(t=>{const n=S.projects.filter(p=>p.tech==t.id&&!p.parent).length;
 return t.id==S.tech&&ren?`<input class="tabin" id="ti" value="${esc(t.name)}">`:`<button class="tab${t.id==S.tech?" on":""}" data-t="${t.id}">${esc(t.name)} <small>${n}</small></button>`}).join("")+`<button class="tab" id="tadd">+ Técnico</button><button class="tab" id="tren" title="Mudar nome do técnico">✎</button>`;
@@ -168,7 +168,7 @@ R.onmousedown=e=>{const d=e.target.closest("[data-i]");if(!d)return;const o=R._o
 q.onblur=()=>setTimeout(()=>R.hidden=true,150);
 function goTo(p){S.tech=p.tech;sel=p.id;step=0;save();tabs();render();centerOn(p);panel()}
 /* painel por etapas */
-function panel(arm){delArm=arm||null;
+function panel(arm){roC();delArm=arm||null;
 const p=sel&&by(sel);if(!p){P.classList.remove("open");return}
 P.classList.add("open");
 const m=!p.parent,N=m?["Processo","Estado","Tarefas","Tempo","Sub-projetos"]:["Projeto","Estado","Tarefas","Tempo"];if(step>=N.length)step=0;
@@ -184,7 +184,8 @@ P.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:
 <div class="steps">${N.map((n,i)=>`<button class="st${i==step?" on":i<step?" ok":""}" data-s="${i}"><b>${i+1}</b>${n}</button>`).join("")}</div>${b}
 <div style="display:flex;gap:6px;margin-top:16px"><button class="btn" id="pv"${step?"":" disabled"}>← Anterior</button><button class="btn" id="nx"${step<N.length-1?"":" disabled"} style="margin-left:auto">Seguinte →</button></div>
 <div style="margin-top:14px"><button class="btn d" id="del">${delArm==p.id?"Clica outra vez para apagar"+(kk.length?" (e "+kk.length+" sub-projetos)":""):"Apagar"}</button></div>`;
-if(stop)P.querySelectorAll("input,select,textarea").forEach(e=>e.disabled=true);
+if(fora())P.querySelectorAll("input,select,textarea").forEach(e=>e.disabled=true);
+if(limT!=null){const f=P.querySelector("#f-t");if(f)f.disabled=true;if(m)P.querySelector("#del").remove()}
 const on=(id,ev,fn)=>{const e=P.querySelector(id);if(e)e[ev]=fn},ch=()=>{save();render()};
 on("#cl","onclick",()=>{sel=null;panel();render()});
 on("#pv","onclick",()=>{step--;panel()});on("#nx","onclick",()=>{step++;panel()});
@@ -216,7 +217,7 @@ var me=null,DL=null,DB=null,US=null,VW=null,inside=false;
    A identidade vem do login (mapa-nuvem.js); aqui só se liga essa conta (uid = email) a um técnico.
    Quem pode abrir o mapa é decidido pelas regras do Firestore, não neste ecrã. */
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
-function mineT(){return S.techs.find(t=>me?t.uid==me:live&&String(t.id)===ls("mapa-perfil"))||null}
+function mineT(){if(limT!=null)return S.techs.find(t=>String(t.id)==limT)||null;return S.techs.find(t=>me?t.uid==me:live&&String(t.id)===ls("mapa-perfil"))||null}
 const GT=document.getElementById("gate"),CF=document.getElementById("cfg"),CB=document.getElementById("cfgb");
 function closeCfg(){CF.hidden=true;CB.setAttribute("aria-expanded","false")}
 function gate(change){inside=false;closeCfg();TOT.hidden=XF.hidden=true;sel=null;panel();document.body.classList.add("gated");
@@ -232,12 +233,12 @@ if(!t){t={id:Date.now(),name:v};S.techs.push(t)}t.name=v;
 if(me){S.techs.forEach(x=>{if(x!==t&&x.uid==me)x.uid=null});t.uid=me}else ls("mapa-perfil",String(t.id))}
 enter()};
 (n||g("button")).focus()}
-function enter(){ls("mapa-sair",null);GT.hidden=true;GT.innerHTML="";document.body.classList.remove("gated");inside=true;const m=mineT();if(m)S.tech=m.id;if(!stop)save();refresh();fit();if(!stop)offerOld()}
+function enter(){ls("mapa-sair",null);GT.hidden=true;GT.innerHTML="";document.body.classList.remove("gated");inside=true;const m=mineT();if(m)S.tech=m.id;if(!stop)save();refresh();fit();if(!stop&&limT==null)offerOld()}
 async function cfg(){const box=document.getElementById("cfgd"),mine=mineT();
 if(!live){box.innerHTML="<h2>Conta</h2><p>Sem ligação aos dados partilhados. Estás a trabalhar só neste browser, sem conta.</p>";return}
 const ids=S.techs.map(t=>t.uid).filter(Boolean),ps=US?await US.profiles(ids):{},ed=US?await US.canEdit():false,pr=u=>ps[u]||{};
-box.innerHTML=`<h2>Conta</h2><div class="who">${me?`<img alt="" src="${esc(VW&&VW.avatarUrl||"")}">`:""}<span><b>${esc(VW&&VW.name||(mine?mine.name:"Visitante"))}</b><small>${mine?"Técnico: "+esc(mine.name):"Só consulta"}</small></span></div><div class="row">${stop?"":`<button class="btn" id="c-p">Trocar de perfil</button>`}<button class="btn d" id="c-s">Sair do mapa</button></div><h2>Equipa</h2>${S.techs.map(t=>`<div class="who"><span>${esc(t.name)}<small>${t.uid?(t.uid==me?"A tua conta":esc(pr(t.uid).name||"Conta ligada")):"Sem conta ligada"}</small></span>${ed&&!stop&&t.uid&&t.uid!=me?`<button class="btn" data-u="${t.id}">Desligar</button>`:""}</div>`).join("")}`;
-const q=i=>box.querySelector(i);if(q("#c-p"))q("#c-p").onclick=()=>gate(true);q("#c-s").onclick=()=>MAPA_WEB.sair();MAPA_WEB.pessoas(box);
+box.innerHTML=`<h2>Conta</h2><div class="who">${me?`<img alt="" src="${esc(VW&&VW.avatarUrl||"")}">`:""}<span><b>${esc(VW&&VW.name||(mine?mine.name:"Visitante"))}</b><small>${mine?"Técnico: "+esc(mine.name):"Só consulta"}</small></span></div><div class="row">${stop||limT!=null?"":`<button class="btn" id="c-p">Trocar de perfil</button>`}<button class="btn d" id="c-s">Sair do mapa</button></div><h2>Equipa</h2>${S.techs.map(t=>`<div class="who"><span>${esc(t.name)}<small>${t.uid?(t.uid==me?"A tua conta":esc(pr(t.uid).name||"Conta ligada")):"Sem conta ligada"}</small></span>${ed&&!stop&&t.uid&&t.uid!=me?`<button class="btn" data-u="${t.id}">Desligar</button>`:""}</div>`).join("")}`;
+const q=i=>box.querySelector(i);if(q("#c-p"))q("#c-p").onclick=()=>gate(true);q("#c-s").onclick=()=>MAPA_WEB.sair();MAPA_WEB.pessoas(box,{techs:()=>S.techs,ligar:(id,nome,mail)=>{let t=S.techs.find(t=>String(t.id)==id);if(!t){t={id:Date.now(),name:nome};S.techs.push(t)}S.techs.forEach(x=>{if(x!==t&&x.uid==mail)x.uid=null});t.uid=mail;save();tabs();return String(t.id)}});
 box.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const t=S.techs.find(t=>t.id==b.dataset.u);if(t){t.uid=null;save();cfg()}})}
 CB.onclick=e=>{e.stopPropagation();if(!CF.hidden){closeCfg();return}if(document.body.classList.contains("gated"))return;TOT.hidden=XF.hidden=true;CF.hidden=false;CB.setAttribute("aria-expanded","true");cfg()};
 document.getElementById("cfgx").onclick=()=>{closeCfg();CB.focus()};
@@ -248,19 +249,24 @@ let toT=0;function toast(txt,btns,ms){clearTimeout(toT);TO.textContent="";const 
 /* known = último estado conhecido na base, por documento; só se grava o que difere dele */
 const known={techs:{},projects:{}},ack={};let syT=0,busy=false,again=false,stop=false;
 /* só consulta (ou gravação recusada): fecha todas as formas de editar, não só a gravação */
-function setStop(){stop=true;document.body.classList.add("ro");panel()}
+/* limT = técnico com acesso limitado: vê tudo, só altera os projetos do seu perfil (as regras da base impõem o mesmo) */
+let limT=null;
+function fora(){return stop||(limT!=null&&String(S.tech)!=limT)}
+function roC(){document.body.classList.toggle("ro",fora());document.body.classList.toggle("tec",limT!=null)}
+function setStop(){stop=true;panel()}
 /* a posição na órbita muda a cada instante, por isso só se guarda a0 (posição largada) */
 function body(p){const o={...p};if("ang"in o){if(p.a0==null)p.a0=p.ang||0;o.a0=p.a0;delete o.ang}return JSON.parse(js(o))}
 function queueSync(ms){if(stop)return;stt("A guardar…");clearTimeout(syT);syT=setTimeout(sync,ms||600)}
 async function sync(){if(busy){again=true;return}busy=true;let err=null;
 try{for(const c of COL){
-for(const it of [...S[c]]){const id=it.id,o=body(it),b=known[c][id],ref=DB.doc(c+"/"+id);
+const meu=o=>limT==null||(c=="projects"&&String(o.tech)==limT);
+for(const it of [...S[c]]){if(!meu(it))continue;const id=it.id,o=body(it),b=known[c][id],ref=DB.doc(c+"/"+id);
 if(!b){await ref.set(o);known[c][id]=o;ack[id]=Date.now();continue}
 const d={};for(const k in o)if(js(o[k])!==js(b[k]))d[k]=o[k];
 if(!Object.keys(d).length)continue;
 try{await ref.update(d);known[c][id]={...b,...known[c][id],...d}}
 catch(e){if(e&&e.code=="invalid_argument"&&!(await ref.get()).exists){delete known[c][id];S[c]=S[c].filter(x=>x!==it);refresh()}else throw e}}
-for(const id in known[c])if(!S[c].some(x=>x.id==id)){await DB.doc(c+"/"+id).delete();delete known[c][id]}}}
+for(const id in known[c])if(meu(known[c][id])&&!S[c].some(x=>x.id==id)){await DB.doc(c+"/"+id).delete();delete known[c][id]}}}
 catch(e){err=e||{}}
 busy=false;
 if(!err){if(again){again=false;queueSync(100)}else stt("● Guardado, partilhado","ok");return}
@@ -276,7 +282,7 @@ if(b){const L=body(it);for(const k in R)if(js(L[k])===js(b[k])&&js(L[k])!==js(R[
 known[c][id]=R});
 if(!snap.metadata.fromCache)for(const id in known[c])if(!seen[id]&&!(Date.now()-ack[id]<5000)){delete known[c][id];S[c]=S[c].filter(x=>x.id!=id);ch=true}
 return ch}
-function refresh(){if(inside&&!stop&&!mineT()){gate();return}if(!CF.hidden&&!CF.querySelector("#p-e:focus")&&!(CF.querySelector("#p-e")||{}).value)cfg();if(!S.techs.some(t=>t.id==S.tech)&&S.techs.length)S.tech=S.techs[0].id;const lost=sel&&!by(sel);if(lost)sel=null;if(!ren)tabs();render();
+function refresh(){if(inside&&!stop&&!mineT()){gate();return}if(!CF.hidden&&!CF.querySelector("#p-e:focus")&&!(CF.querySelector("#p-e")||{}).value)cfg();if(!S.techs.some(t=>t.id==S.tech)&&S.techs.length)S.tech=S.techs[0].id;const lost=sel&&(!by(sel)||(limT!=null&&by(sel).tech!=S.tech));if(lost)sel=null;if(!ren)tabs();render();
 const a=document.activeElement;if(lost||!(a&&P.contains(a)&&a.matches("input:not([type=checkbox]),textarea,select")))panel(delArm)}
 const isEx=(p,all)=>(p.id==1&&p.name=="Agente de imagens 3D"||p.id==2&&p.name=="Agente print 3D → foto realista")&&!p.client&&!p.tasks.length&&!(p.log||[]).length&&!p.acc&&!p.run&&!all.some(q=>q.parent==p.id);
 function offerOld(){let o=null;try{if(localStorage.getItem("mapa-enviado"))return;o=JSON.parse(localStorage.getItem("mapa-v3"))}catch(e){}
@@ -293,7 +299,8 @@ S.projects=[];S.techs=[];sel=null;COL.forEach(c=>merge(c,first[c]));
 if(!S.techs.length)S.techs=[{id:1,name:"Técnico A"},{id:2,name:"Técnico B"}];
 stt("● Guardado, partilhado","ok");if(!S.techs.some(t=>t.id==S.tech))S.tech=S.techs[0].id;tabs();
 const u=await Promise.race([uP,new Promise(r=>setTimeout(r,8000))]);
-if(u){me=(VW&&VW.id)||null;if(await u.can("data.write")===false){setStop();stt("Só leitura","bad")}}
+if(u){me=(VW&&VW.id)||null;if(await u.can("data.write")===false){setStop();stt("Só leitura","bad")}
+else if(u.limite&&(limT=u.limite())!=null&&!mineT()){setStop();stt("⚠ O teu perfil de técnico já não existe: fala com o administrador","bad")}}
 LD.hidden=true;if(ls("mapa-sair")||(!stop&&!mineT()))gate();else enter()};
 COL.forEach(c=>DB.collection(c).onSnapshot(s=>{if(s.metadata.hasPendingWrites)return;
 if(!live){if(!s.metadata.fromCache){first[c]=s;ready()}return}
@@ -331,7 +338,7 @@ function xfOpen(){TOT.hidden=true;
 const ps0=S.projects.find(p=>p.id==sel),rt=ps0?(ps0.parent?by(ps0.parent):ps0):null;
 const old=(()=>{try{const a=JSON.parse(localStorage.getItem("mapa-v2")||"null"),b=JSON.parse(localStorage.getItem("mapa-projetos")||"null"),o=a&&a.projects&&a.projects.length?a:b;return o&&Array.isArray(o.projects)?o.projects:[]}catch(e){return[]}})();
 XF.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>Transferir projetos</b><button class="btn" id="xc">Fechar</button></div><label>1 · Exportar: o que queres enviar?</label><select id="xs">${rt?`<option value="p">Projeto selecionado: ${esc(rt.name)} (com sub-projetos)</option>`:""}<option value="t">Todos os projetos de ${esc(curT().name)}</option><option value="a">Tudo (todos os técnicos)</option></select><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="xt"> Incluir registos de tempo</label><div style="margin-top:8px;display:flex;gap:6px"><button class="btn p" id="xg">Gerar código</button><button class="btn" id="xcp">Copiar</button>${DL?`<button class="btn" id="xbk">Cópia de segurança (.txt)</button>`:""}</div><textarea id="xo" readonly placeholder="O código aparece aqui. Envia-o por email ou mensagem." style="margin-top:8px"></textarea><hr><label>2 · Importar: cola o código recebido</label><textarea id="xi" placeholder="Cola aqui o código (começa por MAPA1:)"></textarea><input type="file" id="xf2" accept=".txt,.json" style="margin-top:6px;font-size:12px"><label>Atribuir a</label><select id="xd"><option value="cur">${esc(curT().name)} (ou pelos técnicos do código, se tiver vários)</option><option value="auto">Pelos técnicos do código (cria se não existirem)</option>${S.techs.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select><button class="btn p" id="xim" style="margin-top:8px">Importar</button>${old.length?`<hr><label>Mapa piloto encontrado neste browser: ${old.length} projeto(s)</label><button class="btn" id="xold">Recuperar para ${esc(curT().name)}</button>`:""}<div class="msg" id="xm"></div>`;
-if(stop){let e=XF.querySelector("hr");while(e&&e.id!="xm"){const n=e.nextElementSibling;e.remove();e=n}}XF.hidden=false;const q=s=>XF.querySelector(s),on=(id,ev,fn)=>{const e=q(id);if(e)e[ev]=fn};
+if(stop||limT!=null){let e=XF.querySelector("hr");while(e&&e.id!="xm"){const n=e.nextElementSibling;e.remove();e=n}}XF.hidden=false;const q=s=>XF.querySelector(s),on=(id,ev,fn)=>{const e=q(id);if(e)e[ev]=fn};
 on("#xc","onclick",()=>XF.hidden=true);
 on("#xg","onclick",()=>{const v=q("#xs").value,l=v=="p"&&rt?S.projects.filter(p=>p.id==rt.id||p.parent==rt.id):v=="t"?S.projects.filter(p=>p.tech==S.tech):S.projects,keep=q("#xt").checked,out=l.map(p=>pack(p,S.techs,keep));q("#xo").value=enc(JSON.stringify({app:"mapa-projetos",v:3,projects:out}));q("#xm").textContent=out.length+" projeto(s)/sub-projeto(s) no código. Copia e envia."});
 on("#xcp","onclick",async()=>{const ta=q("#xo");if(!ta.value)return;ta.select();try{await navigator.clipboard.writeText(ta.value);q("#xm").textContent="Copiado."}catch(e){let ok=false;try{ok=document.execCommand("copy")}catch(_){}q("#xm").textContent=ok?"Copiado.":"O texto está selecionado: usa Ctrl+C."}});
