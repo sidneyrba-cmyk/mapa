@@ -49,7 +49,7 @@ h1{margin:0 6px 0 2px}button:focus-visible,input:focus-visible,select:focus-visi
 .who{display:flex;gap:10px;align-items:center;margin:6px 0}.who img{width:36px;height:36px;border-radius:50%;flex:none}.who span{flex:1;min-width:0;overflow-wrap:anywhere}.who small{display:block;color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 #gate{position:absolute;inset:0;z-index:10;display:grid;place-items:center;overflow:auto;padding:16px;background:radial-gradient(ellipse at 50% 35%,#171b42,#05060f 70%)}#gate[hidden]{display:none}#gate form{width:360px;max-width:100%;background:rgba(14,16,36,.95);border:1px solid var(--line);border-radius:16px;padding:22px}#gate h2{font-size:22px;margin:0 0 14px}#gate label{display:block;font-size:13px;color:var(--muted);margin:14px 0 4px}#gate select,#gate input{width:100%;min-height:44px;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}#gate .btn{width:100%;min-height:44px;margin-top:16px}#gate p{font-size:13px;color:var(--muted);margin:12px 0 0}#gate .er{color:var(--c1)}
 body.gated header>:not(.brand){visibility:hidden}
-.soc{color:var(--c1);margin-left:8px}body.tec #tadd,body.tec #tren{display:none}body.ro #add,body.ro #tadd,body.ro #tren,body.ro #panel :is(#del,#at,#nt,#as,#ns,#t1,#t2,#t3,.x){display:none}body.ro #panel :disabled{opacity:1;-webkit-text-fill-color:var(--text);cursor:default}
+.ds{display:flex;margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.ds button{flex:1;min-height:38px;border:0;border-left:1px solid var(--line);background:var(--bg);color:var(--muted);font:inherit;font-size:13px;cursor:pointer;padding:4px}.ds button:first-child{border-left:0}.ds button[aria-pressed=true]{background:var(--c2);color:#06101f;font-weight:600}.ds button:focus-visible{outline:2px solid #fff;outline-offset:-2px}.ds button:disabled{cursor:default}.dn{font-size:12.5px;line-height:1.45;color:var(--muted);margin:7px 0 0}.dw{font-size:13px;line-height:1.45;border:1px solid var(--c1);border-radius:10px;padding:10px;margin-top:10px}.dw .btn{margin:8px 6px 0 0}.soc{color:var(--c1);margin-left:8px}body.tec #tadd,body.tec #tren{display:none}body.ro #add,body.ro #tadd,body.ro #tren{display:none}#panel.ro :is(#del,#at,#nt,#as,#ns,#t1,#t2,#t3,.x){display:none}#panel.ro :disabled{opacity:1;-webkit-text-fill-color:var(--text);cursor:default}
 #auth{position:absolute;inset:0;z-index:10;display:grid;place-items:center;overflow:auto;padding:16px;background:radial-gradient(ellipse at 50% 35%,#171b42,#05060f 70%)}#auth[hidden]{display:none}#auth form{width:360px;max-width:100%;background:rgba(14,16,36,.95);border:1px solid var(--line);border-radius:16px;padding:22px}#auth h2{font-size:22px;margin:0 0 14px}#auth label{display:block;font-size:13px;color:var(--muted);margin:14px 0 4px}#auth select,#auth input{width:100%;min-height:44px;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}#auth .btn{width:100%;min-height:44px;margin-top:16px}#auth p{font-size:13px;color:var(--muted);margin:12px 0 0}#auth .er{color:var(--c1)}
 .lk{background:none;border:0;padding:4px 0;color:var(--c2);cursor:pointer;text-decoration:underline;font-size:14px}#cfg section input,#cfg section select{min-height:40px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}#cfg section input,#cfg section select{width:100%}#cfg section label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}#cfg .er{color:var(--c1)}
 </style>
@@ -65,7 +65,7 @@ body.gated header>:not(.brand){visibility:hidden}
 <main>
 <div class="neb" id="n1"></div><div class="neb" id="n2"></div><canvas id="st"></canvas>
 <svg id="map"></svg><div id="vig"></div>
-<div class="hint">Clica num projeto para ver as órbitas. Mais perto do centro = mais urgente. Arrasta um sub-projeto para outra mãe para o transferir.<br><i style="background:var(--c0)"></i>Urgente<i style="background:var(--c1)"></i>Semana<i style="background:var(--c2)"></i>Breve<i style="background:var(--c3)"></i>Depois</div>
+<div class="hint">Clica num projeto para ver as órbitas. Mais perto do centro = mais urgente. Arrasta um sub-projeto para outro projeto para o transferir.<br>A letra indica a disciplina: A Arquitetura, C Coordenação, E Engenharia.<br><i style="background:var(--c0)"></i>Urgente<i style="background:var(--c1)"></i>Semana<i style="background:var(--c2)"></i>Breve<i style="background:var(--c3)"></i>Depois</div>
 <aside id="panel"></aside><div id="tot" hidden></div><div id="xf" hidden></div><section id="cfg" aria-label="Definições" hidden><div style="display:flex;justify-content:space-between;align-items:center"><b>Definições</b><button class="btn" id="cfgx">Fechar</button></div><div id="cfgd"></div><h2>Aspeto, só para ti</h2><div class="row"><button class="btn" id="bgb">Fundo</button><button class="btn" id="orb">Órbita em movimento</button></div></section><div id="gate" hidden></div><div id="load">A ligar aos dados partilhados…</div><div id="toast" role="status" hidden></div>
 </main>
 <script src="config.js"></script>
@@ -89,7 +89,13 @@ const save=()=>{try{localStorage.setItem("mapa-prefs",JSON.stringify({tech:S.tec
 const svg=document.getElementById("map"),P=document.getElementById("panel"),cv=document.getElementById("st");
 let V={x:0,y:0,k:.8},sel=null,step=0,delArm=null,drag=null,pan=null,world,refs={},ren=false;
 const kids=p=>S.projects.filter(q=>q.parent==p.id),root=p=>mae(p)||p,curT=()=>S.techs.find(t=>t.id==S.tech);
-const TILT=.5;const pos=p=>{if(mae(p)){const t=pos(mae(p)),r=RAD[p.urgency];return{x:t.x+Math.cos(p.ang)*r,y:t.y+Math.sin(p.ang)*r*TILT}}return{x:p.x,y:p.y}};
+/* disciplinas: quem vê o quê. A base impõe o mesmo; aqui só se mostra */
+const DN={arq:"Arquitetura",coord:"Coordenação",eng:"Engenharia"},dd=p=>DN[p.disc]?p.disc:"arq";
+const cabe=(d,m)=>dd(m)=="coord"||dd(m)==d,ve=(t,d)=>!t||!t.disc||d=="coord"||t.disc==d;
+/* ambiente de um técnico: os seus projetos e os projetos de outros onde tem sub-projetos (convidados) */
+const inEnv=(p,t=S.tech)=>!mae(p)&&(p.tech==t||kids(p).some(k=>k.tech==t)),conv=p=>!mae(p)&&(!!p.parent||p.tech!=S.tech);
+let G={};function lay(){G={};const e=S.projects.filter(p=>inEnv(p)),o=e.filter(p=>!conv(p)),x=o.length?Math.max(...o.map(p=>p.x||0))+300:0,y=o.length?o.reduce((a,p)=>a+(p.y||0),0)/o.length:0;e.filter(conv).forEach((p,i)=>G[p.id]={x:x+i*280,y})}
+const TILT=.5;const pos=p=>{if(!mae(p)&&G[p.id])return G[p.id];if(mae(p)){const t=pos(mae(p)),r=RAD[p.urgency];return{x:t.x+Math.cos(p.ang)*r,y:t.y+Math.sin(p.ang)*r*TILT}}return{x:p.x,y:p.y}};
 function prog(p){if(p.phase==4)return 100;if(p.tasks.length)return Math.round(p.tasks.filter(t=>t.d).length/p.tasks.length*100);const k=kids(p);return k.length?Math.round(k.reduce((a,c)=>a+prog(c),0)/k.length):p.manual}
 const col=i=>getComputedStyle(document.documentElement).getPropertyValue(UC[i]).trim();
 const el=(t,a,pa)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);pa&&pa.appendChild(e);return e};
@@ -102,11 +108,11 @@ const n1=document.getElementById("n1"),n2=document.getElementById("n2");const ap
 addEventListener("resize",drawStars);
 /* render */
 function render(){
-svg.innerHTML="";refs={};
+lay();svg.innerHTML="";refs={};
 const d=el("defs",{},svg),f=el("filter",{id:"gl",x:"-50%",y:"-50%",width:"200%",height:"200%"},d);el("feGaussianBlur",{stdDeviation:3.2,result:"b"},f);const mg=el("feMerge",{},f);el("feMergeNode",{in:"b"},mg);el("feMergeNode",{in:"SourceGraphic"},mg);
 UC.forEach((_,i)=>{const gd=el("radialGradient",{id:"sp"+i,cx:".5",cy:".4",r:".65"},d);[["0","#2a3278"],[".7","#0b0e26"],["1","#070918"]].forEach(a=>el("stop",{offset:a[0],"stop-color":a[1]},gd))});world=el("g",{},svg);applyV();
 const gr=el("g",{},world),gl=el("g",{},world),gn=el("g",{},world),sp=sel?by(sel):null,act=sp?root(sp):null;
-const vis=S.projects.filter(p=>p.tech==S.tech&&(!mae(p)||(act&&p.parent==act.id)));
+const vis=S.projects.filter(p=>inEnv(p)||(act&&p.parent==act.id));
 if(act){const q=pos(act),rs=refs.rings=[0,1,2,3].map(i=>({i,c:el("ellipse",{fill:"none",stroke:col(i),"stroke-dasharray":"2 8",opacity:.6,"stroke-width":1.2},gr),t:Object.assign(el("text",{class:"sub","text-anchor":"middle",fill:col(i)},gr),{textContent:U[i]})}))}
 vis.forEach(p=>{
 const c=col(p.urgency),R=p.parent?24:36,C=2*Math.PI*R,pr=prog(p),n=kids(p).length,r=refs[p.id]={};
@@ -117,8 +123,9 @@ el("circle",{r:R,fill:"none",stroke:"rgba(255,255,255,.16)","stroke-width":3,"st
 el("circle",{r:R,fill:"none",stroke:c,"stroke-width":3.5,"stroke-dasharray":`${C*pr/100} ${C}`,transform:"rotate(-90)","stroke-linecap":"round",filter:"url(#gl)"},g);
 el("text",{y:p.parent?4:5,class:"lbl",style:"font:600 "+(p.parent?11:14)+"px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.5px"},g).textContent=pr+"%";
 el("rect",{x:-(Math.min(p.name.length,24)*6.4+18)/2,y:R+10,width:Math.min(p.name.length,24)*6.4+18,height:20,rx:10,fill:"rgba(8,10,28,.8)",stroke:c,"stroke-opacity":.45,"stroke-width":1},g);el("text",{y:R+24,class:"lbl",style:"font-weight:500;letter-spacing:.3px"},g).textContent=p.name.length>24?p.name.slice(0,23)+"…":p.name;
-el("text",{y:R+42,class:"sub",style:"font-size:9px;letter-spacing:.9px;text-transform:uppercase"},g).textContent=(p.client&&!p.parent?p.client+" · ":"")+PH[p.phase]+(p.due?" · "+p.due.slice(5).split("-").reverse().join("/"):"");
+el("text",{y:R+42,class:"sub",style:"font-size:9px;letter-spacing:.9px;text-transform:uppercase"},g).textContent=(p.tech!=S.tech?((S.techs.find(t=>t.id==p.tech)||{}).name||"?")+" · ":"")+(p.client&&!p.parent?p.client+" · ":"")+PH[p.phase]+(p.due?" · "+p.due.slice(5).split("-").reverse().join("/"):"");
 if(n&&!(act&&act.id==p.id)){el("circle",{cx:R*.75,cy:-R*.75,r:9,fill:c},g);el("text",{x:R*.75,y:-R*.75+3.5,class:"lbl",style:"fill:#06101f;font-size:10px;font-weight:700"},g).textContent=n}
+{const D=dd(p),bx=R*.8;const bg=el("g",{transform:`translate(${-bx} ${R*.72})`},g);el("circle",{r:8.5,fill:"#0b0e26",stroke:"#e8ebff","stroke-width":1.2},bg);el("text",{y:3.5,class:"lbl",style:"font-size:10px;font-weight:700"},bg).textContent=DN[D][0];el("title",{},bg).textContent=DN[D]}
 if(runs(p)){const rd=el("circle",{cx:-R*.75,cy:-R*.75,r:6,fill:"#ff4d6d"},g);el("animate",{attributeName:"opacity",values:"1;.2;1",dur:"1.2s",repeatCount:"indefinite"},rd)}g.addEventListener("pointerdown",e=>{e.stopPropagation();drag={p,sx:e.clientX,sy:e.clientY,moved:false};svg.setPointerCapture(e.pointerId)});
 });
 update();
@@ -130,17 +137,17 @@ for(const id in refs){if(id=="rings")continue;const p=by(id),r=refs[id],q=pos(p)
 if(r.line){const t=pos(by(p.parent));r.line.setAttribute("x1",t.x);r.line.setAttribute("y1",t.y);r.line.setAttribute("x2",q.x);r.line.setAttribute("y2",q.y)}}}
 svg.addEventListener("pointerdown",e=>{pan={sx:e.clientX,sy:e.clientY,vx:V.x,vy:V.y};svg.setPointerCapture(e.pointerId)});
 svg.addEventListener("pointermove",e=>{
-if(drag){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>5)drag.moved=true;if(fora())drag.moved=false;if(!drag.moved)return;
+if(drag){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>5)drag.moved=true;if(!pode(drag.p)||conv(drag.p))drag.moved=false;if(!drag.moved)return;
 const p=drag.p,w=W(e);
 if(mae(p)){const tp=pos(mae(p)),dy=(w.y-tp.y)/TILT,d=Math.hypot(w.x-tp.x,dy);p.ang=Math.atan2(dy,w.x-tp.x);let b=0;RAD.forEach((r,i)=>{if(Math.abs(r-d)<Math.abs(RAD[b]-d))b=i});p.urgency=b;const t=dropT(p,w);S.projects.forEach(m=>{const r=refs[m.id];if(r&&!m.parent)r.g.style.filter=t&&t.id==m.id?"brightness(1.8)":""})}else{p.x=w.x;p.y=w.y}
 update()}
 else if(pan){V.x=pan.vx+e.clientX-pan.sx;V.y=pan.vy+e.clientY-pan.sy;applyV()}});
 svg.addEventListener("pointerup",e=>{
-if(drag){const p=drag.p;if(!drag.moved){if(sel!=p.id){sel=p.id;step=0}render();panel()}else{if(p.parent){const w2=W(e),t=dropT(p,w2);if(t){p.parent=t.id;p.ang=Math.atan2((w2.y-pos(t).y)/TILT,w2.x-pos(t).x)}}p.a0=p.ang;save();render();panel()}drag=null}
+if(drag){const p=drag.p;if(!drag.moved){if(sel!=p.id){sel=p.id;step=0}render();panel()}else{if(p.parent){const w2=W(e),t=dropT(p,w2);if(t&&!cabe(dd(p),t))toast("«"+t.name+"» é de "+DN[dd(t)]+" e este sub-projeto é de "+DN[dd(p)]+". Passa primeiro o projeto principal a Coordenação.",[["Fechar",()=>{}]],9000);else if(t){p.parent=t.id;p.ang=Math.atan2((w2.y-pos(t).y)/TILT,w2.x-pos(t).x)}}p.a0=p.ang;save();render();panel()}drag=null}
 else if(pan){if(Math.hypot(e.clientX-pan.sx,e.clientY-pan.sy)<4&&sel){sel=null;panel();render()}pan=null}});
 svg.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.12:.89,e.clientX,e.clientY)},{passive:false});
 function zoom(f,cx,cy){const r=svg.getBoundingClientRect();cx=cx??r.left+r.width/2;cy=cy??r.top+r.height/2;const mx=cx-r.left,my=cy-r.top,k=Math.min(3,Math.max(.15,V.k*f));V.x=mx-(mx-V.x)*k/V.k;V.y=my-(my-V.y)*k/V.k;V.k=k;applyV()}
-function fit(){const r=svg.getBoundingClientRect(),ps=S.projects.filter(p=>p.tech==S.tech&&!p.parent).map(pos);
+function fit(){const r=svg.getBoundingClientRect(),ps=(lay(),S.projects.filter(p=>inEnv(p))).map(pos);
 if(!ps.length){V={x:r.width/2,y:r.height/2,k:.8};applyV();return}
 const pad=160,a=Math.min(...ps.map(q=>q.x))-pad,b=Math.max(...ps.map(q=>q.x))+pad,c=Math.min(...ps.map(q=>q.y))-pad,d=Math.max(...ps.map(q=>q.y))+pad;
 V.k=Math.min(1.1,r.width/(b-a),r.height/(d-c));V.x=r.width/2-(a+b)/2*V.k;V.y=r.height/2-(c+d)/2*V.k;applyV()}
@@ -150,7 +157,7 @@ const ob=document.getElementById("orb");ob.onclick=()=>{S.orbit=!S.orbit;save();
 (function loop(){if(S.orbit&&!drag&&sel){const a=root(by(sel)||{});if(a&&a.id)kids(a).forEach(p=>p.ang+=.0015/(1+p.urgency*.6));update()}requestAnimationFrame(loop)})();
 /* técnicos */
 const T=document.getElementById("tabs");
-let tlo=false;function tabs(){roC();const t0=curT();T.innerHTML=ren?`<input class="tabin" id="ti" value="${esc(t0.name)}">`:`<button class="tab on" id="tcur">👤 ${esc(t0.name)} ▾</button>`+(limT!=null&&!stop&&fora()?`<small class="soc">Só consulta</small>`:"")+(tlo?`<div id="tl">${S.techs.map(t=>{const n=S.projects.filter(p=>p.tech==t.id&&!p.parent).length;return`<div class="ti${t.id==S.tech?" on":""}" data-t="${t.id}">${esc(t.name)} <small>${n}${t==mineT()?" · eu":""}</small></div>`}).join("")}<div class="ti" id="tadd">+ Novo técnico</div><div class="ti" id="tren">✎ Mudar nome do atual</div></div>`:"");const ti=document.getElementById("ti");if(ti){ti.focus();ti.select();const done=ok=>{if(!ren)return;ren=false;if(ok&&ti.value.trim())curT().name=ti.value.trim();save();tabs()};ti.onkeydown=e=>{if(e.key=="Enter")done(true);if(e.key=="Escape")done(false)};ti.onblur=()=>done(true)}}
+let tlo=false;function tabs(){roC();const t0=curT();T.innerHTML=ren?`<input class="tabin" id="ti" value="${esc(t0.name)}">`:`<button class="tab on" id="tcur">👤 ${esc(t0.name)} ▾</button>`+(limT!=null&&!stop&&fora()?`<small class="soc">Só consulta</small>`:"")+(tlo?`<div id="tl">${S.techs.map(t=>{const n=S.projects.filter(p=>inEnv(p,t.id)).length;return`<div class="ti${t.id==S.tech?" on":""}" data-t="${t.id}">${esc(t.name)} <small>${n}${t.disc?" · "+DN[t.disc]:""}${t==mineT()?" · eu":""}</small></div>`}).join("")}<div class="ti" id="tadd">+ Novo técnico</div><div class="ti" id="tren">✎ Mudar nome do atual</div></div>`:"");const ti=document.getElementById("ti");if(ti){ti.focus();ti.select();const done=ok=>{if(!ren)return;ren=false;if(ok&&ti.value.trim())curT().name=ti.value.trim();save();tabs()};ti.onkeydown=e=>{if(e.key=="Enter")done(true);if(e.key=="Escape")done(false)};ti.onblur=()=>done(true)}}
 T.onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-t],#tadd,#tren,#tcur");if(!b)return;if(b.id=="tcur"){tlo=!tlo;tabs();return}tlo=false;if(b.id=="tadd"){const id=Date.now();S.techs.push({id,name:"Técnico "+(S.techs.length+1)});switchT(id);ren=true;tabs()}else if(b.id=="tren"){ren=true;tabs()}else switchT(+b.dataset.t)};document.addEventListener("click",()=>{if(tlo){tlo=false;tabs()}});
 function tabsOld(){T.innerHTML=S.techs.map(t=>{const n=S.projects.filter(p=>p.tech==t.id&&!p.parent).length;
 return t.id==S.tech&&ren?`<input class="tabin" id="ti" value="${esc(t.name)}">`:`<button class="tab${t.id==S.tech?" on":""}" data-t="${t.id}">${esc(t.name)} <small>${n}</small></button>`}).join("")+`<button class="tab" id="tadd">+ Técnico</button><button class="tab" id="tren" title="Mudar nome do técnico">✎</button>`;
@@ -171,29 +178,41 @@ function goTo(p){S.tech=p.tech;sel=p.id;step=0;save();tabs();render();centerOn(p
 function panel(arm){roC();delArm=arm||null;
 const p=sel&&by(sel);if(!p){P.classList.remove("open");return}
 P.classList.add("open");
+const ed=pode(p),mm=mae(p),T1=S.techs.find(t=>t.id==p.tech),D=dd(p);P.classList.toggle("ro",!ed);P._e=ed;
+const quem=()=>`<label>Responsável</label><select id="f-t">${S.techs.filter(t=>ve(t,D)||t.id==p.tech).map(t=>`<option value="${t.id}"${t.id==p.tech?" selected":""}>${esc(t.name)}${t.disc?" · "+DN[t.disc]:""}</option>`).join("")}</select>`;
 const m=!p.parent,N=m?["Processo","Estado","Tarefas","Tempo","Sub-projetos"]:["Projeto","Estado","Tarefas","Tempo"];if(step>=N.length)step=0;
 const kk=kids(p),op=(a,v)=>a.map((x,i)=>`<option value="${i}"${i==v?" selected":""}>${x}</option>`).join("");
 const inp=(id,l,v,ph)=>`<label>${l}</label><input type="text" id="${id}" value="${esc(v)}" placeholder="${ph||""}">`;
 let b="";
-if(step==0)b=m?inp("f-name","Nome do projeto",p.name)+inp("f-cl","Nome do cliente",p.client)+inp("f-in","Nº do processo interno",p.intNo)+inp("f-cam","Nº do processo na Câmara",p.camNo,"Preencher após submissão")+`<label>Técnico responsável</label><select id="f-t">${S.techs.map(t=>`<option value="${t.id}"${t.id==p.tech?" selected":""}>${esc(t.name)}</option>`).join("")}</select>`
-:inp("f-name","Nome do sub-projeto",p.name)+`<label>Pertence a</label><select id="f-par">${S.projects.filter(x=>x.tech==p.tech&&!x.parent).map(x=>`<option value="${x.id}"${x.id==p.parent?" selected":""}>${esc(x.name)}</option>`).join("")}</select>`;
+if(step==0)b=m?inp("f-name","Nome do projeto",p.name)+inp("f-cl","Nome do cliente",p.client)+inp("f-in","Nº do processo interno",p.intNo)+inp("f-cam","Nº do processo na Câmara",p.camNo,"Preencher após submissão")+quem()
+:inp("f-name","Nome do sub-projeto",p.name)+`<label>Pertence a</label><select id="f-par">${S.projects.filter(x=>!x.parent&&(x.id==p.parent||(pode(x)&&(x.tech==p.tech||inEnv(x))))).map(x=>`<option value="${x.id}"${x.id==p.parent?" selected":""}>${esc(x.name)}</option>`).join("")}</select>`+quem();
 if(step==1)b=`<label>Urgência (distância ao centro)</label><select id="f-u">${op(U,p.urgency)}</select><label>Fase</label><select id="f-ph">${op(PH,p.phase)}</select><label>Prazo</label><input type="date" id="f-due" value="${p.due||""}">`+(p.tasks.length||kk.length?`<label>Progresso: ${prog(p)}% (calculado automaticamente)</label>`:`<label>Progresso manual: <span id="mv">${p.manual}</span>%</label><input type="range" id="f-m" min="0" max="100" step="5" value="${p.manual}" style="width:100%">`);
 if(step==2)b=`<label>Notas / informação</label><textarea id="f-n">${esc(p.notes)}</textarea><label>Tarefas${p.tasks.length?" ("+prog(p)+"%)":""}</label>`+p.tasks.map((t,i)=>`<div class="task"><input type="checkbox" data-i="${i}"${t.d?" checked":""}><span class="${t.d?"done":""}">${esc(t.t)}</span><button class="x" data-x="${i}">✕</button></div>`).join("")+`<div style="display:flex;gap:6px;margin-top:6px"><input type="text" id="nt" placeholder="Nova tarefa…" style="flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px"><button class="btn" id="at">+</button></div>`;
-if(step==3)b=timerHtml(p,m);if(step==4)b=`<label>Sub-projetos que orbitam em "${esc(p.name)}"</label>`+(kk.map(k=>`<div class="sp" data-k="${k.id}"><span>${esc(k.name)}</span><small style="color:${col(k.urgency)}">${U[k.urgency]} · ${prog(k)}%</small></div>`).join("")||`<div class="sub" style="text-align:left;margin:6px 0">Ainda sem sub-projetos.</div>`)+`<div style="display:flex;gap:6px;margin-top:8px"><input type="text" id="ns" placeholder="Nome do sub-projeto…" style="flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px"><button class="btn p" id="as">+ Sub-projeto</button></div>`;
+if(step==3)b=timerHtml(p,m);if(step==4)b=`<label>Sub-projetos que orbitam em "${esc(p.name)}"</label>`+(kk.map(k=>`<div class="sp" data-k="${k.id}"><span>${esc(k.name)}<small style="display:block;color:var(--muted)">${DN[dd(k)]} · ${esc((S.techs.find(t=>t.id==k.tech)||{}).name||"")}</small></span><small style="color:${col(k.urgency)}">${U[k.urgency]} · ${prog(k)}%</small></div>`).join("")||`<div class="sub" style="text-align:left;margin:6px 0">Ainda sem sub-projetos.</div>`)+`<div style="display:flex;gap:6px;margin-top:8px"><input type="text" id="ns" placeholder="Nome do sub-projeto…" style="flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px"><button class="btn p" id="as">+ Sub-projeto</button></div>${limT==null&&ed?`<label for="nd">Disciplina do novo sub-projeto</label><select id="nd">${Object.keys(DN).map(d=>`<option value="${d}"${d==(D=="coord"?"arq":D)?" selected":""}>${DN[d]}</option>`).join("")}</select><label for="nr">Responsável</label><select id="nr"></select>`:""}`;
 P.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>${m?"Projeto":"Sub-projeto"}</b><button class="btn" id="cl">Fechar</button></div>
+<div class="ds" role="group" aria-label="Disciplina">${Object.keys(DN).map(d=>`<button type="button" data-d="${d}" aria-pressed="${d==D}"${ed&&limT==null?"":" disabled"}>${DN[d]}</button>`).join("")}</div>
+<p class="dn">${{arq:"Visto por arquitetos e gestores.",coord:"Visto por arquitetos, engenheiros e gestores.",eng:"Visto por engenheiros e gestores."}[D]} ${ed?"Editado por":"Só consulta: quem edita é"} ${esc(T1?T1.name:"?")}${T1&&T1.uid&&T1.uid!=T1.name?" ("+esc(T1.uid)+")":""}${limT==null?" e pelos gestores":""}.</p>
+${ed&&limT==null&&!ve(T1,D)?`<div class="dw">⚠ ${esc(T1.name)} é de ${DN[T1.disc]} e não vê este ${m?"projeto":"sub-projeto"}. Escolhe outro responsável no passo 1.</div>`:""}<div id="dq"></div>
 <div class="steps">${N.map((n,i)=>`<button class="st${i==step?" on":i<step?" ok":""}" data-s="${i}"><b>${i+1}</b>${n}</button>`).join("")}</div>${b}
 <div style="display:flex;gap:6px;margin-top:16px"><button class="btn" id="pv"${step?"":" disabled"}>← Anterior</button><button class="btn" id="nx"${step<N.length-1?"":" disabled"} style="margin-left:auto">Seguinte →</button></div>
 <div style="margin-top:14px"><button class="btn d" id="del">${delArm==p.id?"Clica outra vez para apagar"+(kk.length?" (e "+kk.length+" sub-projetos)":""):"Apagar"}</button></div>`;
-if(fora())P.querySelectorAll("input,select,textarea").forEach(e=>e.disabled=true);
-if(limT!=null){const f=P.querySelector("#f-t");if(f)f.disabled=true;if(m)P.querySelector("#del").remove()}
+if(!ed)P.querySelectorAll("input,select,textarea").forEach(e=>e.disabled=true);
+if(limT!=null){const f=P.querySelector("#f-t"),g=P.querySelector("#f-par"),alheio=!m&&!(mm&&pode(mm));if(f)f.disabled=true;if(g&&alheio)g.disabled=true;if(m||alheio)P.querySelector("#del").remove()}
+const perg=(txt,l,fn)=>{const b=P.querySelector("#dq");b.innerHTML=`<div class="dw" role="alert"><span></span><br><button class="btn p">${l}</button><button class="btn">Cancelar</button></div>`;b.querySelector("span").textContent=txt;const[x,y]=b.querySelectorAll("button");x.onclick=fn;y.onclick=()=>panel();x.focus()};
+/* um sub-projeto de outra disciplina obriga o projeto principal a ser de Coordenação, senão quem o recebe não o via */
+const comMae=(d,mo,fn)=>{if(!mo||cabe(d,mo))return fn();perg(`Para isto, «${mo.name}» passa a Coordenação: arquitetos e engenheiros passam a ver os dados do projeto principal (cliente, notas e tarefas), mas não os sub-projetos da outra disciplina.`,"Passar a Coordenação",()=>{mo.disc="coord";fn()})};
+P.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const d=b.dataset.d;if(d==D)return;const fim=()=>{p.disc=d;save();render();panel()};
+if(!m)return comMae(d,mm,fim);const f=kk.filter(k=>d!="coord"&&dd(k)!=d);if(!f.length)return fim();
+perg(`${f.length==1?"Há 1 sub-projeto":"Há "+f.length+" sub-projetos"} de outra disciplina (${f.map(k=>k.name).join(", ")}). Para o projeto ser só de ${DN[d]}, mudam também.`,"Mudar todos para "+DN[d],()=>{f.forEach(k=>k.disc=d);fim()})});
+const nd=P.querySelector("#nd"),nr=P.querySelector("#nr");if(nd&&nr){const enc2=()=>{const v=nr.value||String(p.tech);nr.innerHTML=S.techs.filter(t=>ve(t,nd.value)).map(t=>`<option value="${t.id}">${esc(t.name)}${t.disc?" · "+DN[t.disc]:""}</option>`).join("");if([...nr.options].some(o=>o.value==v))nr.value=v};nd.onchange=()=>{enc2();const e=[...nr.options].find(o=>(S.techs.find(t=>t.id==o.value)||{}).disc==nd.value);if(e&&nd.value!="coord"&&(S.techs.find(t=>t.id==nr.value)||{}).disc!=nd.value)nr.value=e.value};enc2()}
 const on=(id,ev,fn)=>{const e=P.querySelector(id);if(e)e[ev]=fn},ch=()=>{save();render()};
 on("#cl","onclick",()=>{sel=null;panel();render()});
 on("#pv","onclick",()=>{step--;panel()});on("#nx","onclick",()=>{step++;panel()});
 P.querySelectorAll("[data-s]").forEach(s=>s.onclick=()=>{step=+s.dataset.s;panel()});
 on("#f-name","oninput",e=>{p.name=e.target.value||"Sem nome";ch()});
 on("#f-cl","oninput",e=>{p.client=e.target.value;ch()});on("#f-in","oninput",e=>{p.intNo=e.target.value;save()});on("#f-cam","oninput",e=>{p.camNo=e.target.value;save()});
-on("#f-t","onchange",e=>{const t=+e.target.value;p.tech=t;kids(p).forEach(k=>k.tech=t);S.tech=t;tabs();ch();centerOn(p)});
-on("#f-par","onchange",e=>{p.parent=+e.target.value;ch()});
+on("#f-t","onchange",e=>{const t=+e.target.value,a=p.tech,o=S.techs.find(x=>x.id==t);p.tech=t;if(m){kids(p).forEach(k=>{if(k.tech==a&&ve(o,dd(k)))k.tech=t});S.tech=t}else if(mm&&!inEnv(mm))S.tech=mm.tech;tabs();ch();centerOn(p);panel()});
+on("#f-par","onchange",e=>{const n=by(+e.target.value);comMae(D,n,()=>{p.parent=n.id;if(!inEnv(n))S.tech=n.tech;tabs();ch();panel()})});
 on("#f-u","onchange",e=>{p.urgency=+e.target.value;ch()});on("#f-ph","onchange",e=>{p.phase=+e.target.value;ch()});on("#f-due","onchange",e=>{p.due=e.target.value;ch()});
 on("#f-m","oninput",e=>{p.manual=+e.target.value;P.querySelector("#mv").textContent=p.manual;ch()});
 on("#f-n","oninput",e=>{p.notes=e.target.value;save()});
@@ -201,7 +220,7 @@ P.querySelectorAll("[data-i]").forEach(c=>c.onchange=()=>{p.tasks[c.dataset.i].d
 P.querySelectorAll("[data-x]").forEach(x=>x.onclick=()=>{p.tasks.splice(x.dataset.x,1);ch();panel()});
 const addT=()=>{const v=P.querySelector("#nt").value.trim();if(!v)return;p.tasks.push({t:v,d:false});ch();panel()};
 on("#at","onclick",addT);on("#nt","onkeydown",e=>{if(e.key=="Enter")addT()});
-const addS=()=>{const v=P.querySelector("#ns").value.trim()||"Novo sub-projeto";S.projects.push({id:Date.now(),tech:p.tech,name:v,client:"",intNo:"",camNo:"",urgency:1,phase:0,due:"",notes:"",tasks:[],manual:0,parent:p.id,x:0,y:0,ang:Math.random()*6.28});ch();panel()};
+const addS=()=>{const v=P.querySelector("#ns").value.trim()||"Novo sub-projeto",d=nd?nd.value:limD(),t=nr&&nr.value?+nr.value:p.tech;comMae(d,p,()=>{S.projects.push({id:Date.now(),tech:t,disc:d,name:v,client:"",intNo:"",camNo:"",urgency:1,phase:0,due:"",notes:"",tasks:[],manual:0,parent:p.id,x:0,y:0,ang:Math.random()*6.28});tabs();ch();panel()})};
 const tf=fn=>()=>{fn(p);save();render();panel()};on("#t1","onclick",tf(startT));on("#t2","onclick",tf(pause));on("#t3","onclick",tf(endS));on("#as","onclick",addS);on("#ns","onkeydown",e=>{if(e.key=="Enter")addS()});
 P.querySelectorAll("[data-k]").forEach(k=>k.onclick=()=>{sel=+k.dataset.k;step=0;render();panel()});
 on("#del","onclick",()=>{if(delArm!=p.id){panel(p.id);return}const gone=S.projects.filter(x=>x===p||x.parent==p.id);S.projects=S.projects.filter(x=>!gone.includes(x));sel=null;tabs();ch();panel();
@@ -209,7 +228,7 @@ toast("Apagado: "+p.name+(gone.length>1?" e "+(gone.length-1)+" sub-projeto(s)":
 }
 document.getElementById("add").onclick=()=>{
 const r=svg.getBoundingClientRect(),n=S.projects.filter(p=>p.tech==S.tech&&!p.parent).length,
-p={id:Date.now(),tech:S.tech,name:"Novo projeto",client:"",intNo:"",camNo:"",urgency:1,phase:0,due:"",notes:"",tasks:[],manual:0,parent:null,x:(r.width/2-V.x)/V.k+(n%5-2)*40,y:(r.height/2-V.y)/V.k+(n%5-2)*40,ang:0};
+p={id:Date.now(),tech:S.tech,disc:limT!=null?limD():curT().disc||"arq",name:"Novo projeto",client:"",intNo:"",camNo:"",urgency:1,phase:0,due:"",notes:"",tasks:[],manual:0,parent:null,x:(r.width/2-V.x)/V.k+(n%5-2)*40,y:(r.height/2-V.y)/V.k+(n%5-2)*40,ang:0};
 S.projects.push(p);sel=p.id;step=0;save();tabs();render();panel();setTimeout(()=>{const f=document.getElementById("f-name");f&&f.select()},50)};
 /* ---- dados partilhados ---- */
 var me=null,DL=null,DB=null,US=null,VW=null,inside=false;
@@ -238,7 +257,7 @@ async function cfg(){const box=document.getElementById("cfgd"),mine=mineT();
 if(!live){box.innerHTML="<h2>Conta</h2><p>Sem ligação aos dados partilhados. Estás a trabalhar só neste browser, sem conta.</p>";return}
 const ids=S.techs.map(t=>t.uid).filter(Boolean),ps=US?await US.profiles(ids):{},ed=US?await US.canEdit():false,pr=u=>ps[u]||{};
 box.innerHTML=`<h2>Conta</h2><div class="who">${me?`<img alt="" src="${esc(VW&&VW.avatarUrl||"")}">`:""}<span><b>${esc(VW&&VW.name||(mine?mine.name:"Visitante"))}</b><small>${mine?"Técnico: "+esc(mine.name):"Só consulta"}</small></span></div><div class="row">${stop||limT!=null?"":`<button class="btn" id="c-p">Trocar de perfil</button>`}<button class="btn d" id="c-s">Sair do mapa</button></div><h2>Equipa</h2>${S.techs.map(t=>`<div class="who"><span>${esc(t.name)}<small>${t.uid?(t.uid==me?"A tua conta":esc(pr(t.uid).name||"Conta ligada")):"Sem conta ligada"}</small></span>${ed&&!stop&&t.uid&&t.uid!=me?`<button class="btn" data-u="${t.id}">Desligar</button>`:""}</div>`).join("")}`;
-const q=i=>box.querySelector(i);if(q("#c-p"))q("#c-p").onclick=()=>gate(true);q("#c-s").onclick=()=>MAPA_WEB.sair();MAPA_WEB.pessoas(box,{techs:()=>S.techs,ligar:(id,nome,mail)=>{let t=S.techs.find(t=>String(t.id)==id);if(!t){t={id:Date.now(),name:nome};S.techs.push(t)}S.techs.forEach(x=>{if(x!==t&&x.uid==mail)x.uid=null});t.uid=mail;save();tabs();return String(t.id)}});
+const q=i=>box.querySelector(i);if(q("#c-p"))q("#c-p").onclick=()=>gate(true);q("#c-s").onclick=()=>MAPA_WEB.sair();MAPA_WEB.pessoas(box,{techs:()=>S.techs,alinhar,ligar:(id,nome,mail,disc)=>{let t=S.techs.find(t=>String(t.id)==id);if(!t){t={id:Date.now(),name:nome};S.techs.push(t)}S.techs.forEach(x=>{if(x!==t&&x.uid==mail)x.uid=null});t.uid=mail;t.disc=disc;save();tabs();return String(t.id)}});
 box.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const t=S.techs.find(t=>t.id==b.dataset.u);if(t){t.uid=null;save();cfg()}})}
 CB.onclick=e=>{e.stopPropagation();if(!CF.hidden){closeCfg();return}if(document.body.classList.contains("gated"))return;TOT.hidden=XF.hidden=true;CF.hidden=false;CB.setAttribute("aria-expanded","true");cfg()};
 document.getElementById("cfgx").onclick=()=>{closeCfg();CB.focus()};
@@ -252,6 +271,8 @@ const known={techs:{},projects:{}},ack={};let syT=0,busy=false,again=false,stop=
 /* limT = técnico com acesso limitado: vê tudo, só altera os projetos do seu perfil (as regras da base impõem o mesmo) */
 let limT=null;
 function fora(){return stop||(limT!=null&&String(S.tech)!=limT)}
+function pode(p){return !stop&&(limT==null||String(p.tech)==limT)}
+const limD=()=>(mineT()||{}).disc||(US&&US.disc&&US.disc())||"arq";
 function roC(){document.body.classList.toggle("ro",fora());document.body.classList.toggle("tec",limT!=null)}
 function setStop(){stop=true;panel()}
 /* a posição na órbita muda a cada instante, por isso só se guarda a0 (posição largada) */
@@ -282,8 +303,12 @@ if(b){const L=body(it);for(const k in R)if(js(L[k])===js(b[k])&&js(L[k])!==js(R[
 known[c][id]=R});
 if(!snap.metadata.fromCache)for(const id in known[c])if(!seen[id]&&!(Date.now()-ack[id]<5000)){delete known[c][id];S[c]=S[c].filter(x=>x.id!=id);ch=true}
 return ch}
-function refresh(){if(inside&&!stop&&!mineT()){gate();return}if(!CF.hidden&&!CF.querySelector("#p-e:focus")&&!(CF.querySelector("#p-e")||{}).value)cfg();if(!S.techs.some(t=>t.id==S.tech)&&S.techs.length)S.tech=S.techs[0].id;const lost=sel&&(!by(sel)||(limT!=null&&by(sel).tech!=S.tech));if(lost)sel=null;if(!ren)tabs();render();
-const a=document.activeElement;if(lost||!(a&&P.contains(a)&&a.matches("input:not([type=checkbox]),textarea,select")))panel(delArm)}
+/* projetos anteriores às disciplinas ficam em Arquitetura; só os gestores gravam isso */
+function arrumar(){if(!live||stop||limT!=null)return;const f=S.projects.filter(p=>!DN[p.disc]);f.forEach(p=>p.disc="arq");if(f.length)save()}
+/* a disciplina de cada perfil segue a permissão da conta ligada */
+function alinhar(l){let c=false;l.forEach(m=>S.techs.forEach(t=>{const d=m.papel=="tecnico"?m.disc||"arq":null;if(t.uid==m.id&&(t.disc||null)!=d){t.disc=d;c=true}}));if(c)save()}
+function refresh(){if(inside&&!stop&&!mineT()){gate();return}if(!CF.hidden&&!CF.querySelector("#p-e:focus")&&!(CF.querySelector("#p-e")||{}).value)cfg();if(!S.techs.some(t=>t.id==S.tech)&&S.techs.length)S.tech=S.techs[0].id;arrumar();const lost=sel&&(!by(sel)||!inEnv(root(by(sel))));if(lost)sel=null;if(!ren)tabs();render();
+const a=document.activeElement;if(lost||(sel&&P._e!==pode(by(sel)))||!(a&&P.contains(a)&&a.matches("input:not([type=checkbox]),textarea,select")))panel(delArm)}
 const isEx=(p,all)=>(p.id==1&&p.name=="Agente de imagens 3D"||p.id==2&&p.name=="Agente print 3D → foto realista")&&!p.client&&!p.tasks.length&&!(p.log||[]).length&&!p.acc&&!p.run&&!all.some(q=>q.parent==p.id);
 function offerOld(){let o=null;try{if(localStorage.getItem("mapa-enviado"))return;o=JSON.parse(localStorage.getItem("mapa-v3"))}catch(e){}
 if(!o||!o.projects)return;const has=new Set(S.projects.map(key)),l=o.projects.filter(p=>!isEx(p,o.projects));if(!l.some(p=>!has.has(key(p))))return;
@@ -301,11 +326,12 @@ stt("● Guardado, partilhado","ok");if(!S.techs.some(t=>t.id==S.tech))S.tech=S.
 const u=await Promise.race([uP,new Promise(r=>setTimeout(r,8000))]);
 if(u){me=(VW&&VW.id)||null;if(await u.can("data.write")===false){setStop();stt("Só leitura","bad")}
 else if(u.limite&&(limT=u.limite())!=null&&!mineT()){setStop();stt("⚠ O teu perfil de técnico já não existe: fala com o administrador","bad")}}
+if(u&&u.membros&&!stop&&limT==null)alinhar(u.membros());
 LD.hidden=true;if(ls("mapa-sair")||(!stop&&!mineT()))gate();else enter()};
 COL.forEach(c=>DB.collection(c).onSnapshot(s=>{if(s.metadata.hasPendingWrites)return;
 if(!live){if(!s.metadata.fromCache){first[c]=s;ready()}return}
 if(merge(c,s))refresh()},()=>{clearTimeout(tm);if(live){setStop();stt("⚠ Ligação perdida: recarrega a página","bad")}else local("⚠ Sem ligação: a gravar só neste browser")}))}
-const now=()=>Date.now(),dropT=(p,w)=>S.projects.find(q=>!q.parent&&q.tech==p.tech&&q.id!=p.parent&&Math.hypot(pos(q).x-w.x,pos(q).y-w.y)<60);
+const now=()=>Date.now(),dropT=(p,w)=>S.projects.find(q=>inEnv(q)&&!q.parent&&pode(q)&&q.id!=p.parent&&Math.hypot(pos(q).x-w.x,pos(q).y-w.y)<60);
 const own=p=>(p.log||[]).reduce((a,l)=>a+l.ms,0)+(p.acc||0)+(p.run?now()-p.run:0),tot=p=>own(p)+kids(p).reduce((a,k)=>a+own(k),0),runs=p=>p.run||kids(p).some(k=>k.run);
 const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},hm=ms=>{const m=Math.round(ms/60000);return m<1?(ms?"menos de 1 min":"0 min"):m<60?m+" min":Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")+" min"};
 function pause(p){if(p.run){p.acc=(p.acc||0)+now()-p.run;p.run=null}}
@@ -329,7 +355,7 @@ if(!fresh.length)return"Nada de novo para importar (estes projetos já existem a
 if(target=="cur")target=new Set(list.map(p=>p.tn).filter(Boolean)).size>1?"auto":String(S.tech);
 const L=id=>list.find(x=>x.id==id),rootOf=p=>{let r=p,g=0;while(r.parent&&L(r.parent)&&g++<9)r=L(r.parent);return r};
 const techOf=p=>{const q=has[key(p)];if(q)return q.tech;if(target!="auto")return +target;const nm=p.tn||curT().name;let t=S.techs.find(x=>nz(x.name)==nz(nm));if(!t){t={id:stamp+5000+S.techs.length,name:nm};S.techs.push(t)}return t.id};
-const nv=fresh.map((p,i)=>{const r=rootOf(p),o={client:"",intNo:"",camNo:"",notes:"",tasks:[],manual:0,urgency:1,phase:0,due:"",x:i*260,y:0,ang:0,...p};delete o.tn;return{...o,src:key(p),id:map[p.id],tech:techOf(r),parent:r!==p?map[r.id]:null,run:null,acc:0,log:keep?(p.log||[]):[]}});
+const nv=fresh.map((p,i)=>{const r=rootOf(p),o={client:"",intNo:"",camNo:"",notes:"",tasks:[],manual:0,urgency:1,phase:0,due:"",x:i*260,y:0,ang:0,...p};delete o.tn;return{...o,src:key(p),id:map[p.id],disc:dd(p),tech:techOf(target=="auto"&&p.tn?p:r),parent:r!==p?map[r.id]:null,run:null,acc:0,log:keep?(p.log||[]):[]}});
 const roots=nv.filter(p=>!p.parent);
 new Set(roots.map(r=>r.tech)).forEach(t=>{const ex=S.projects.filter(p=>p.tech==t&&!p.parent),mine=roots.filter(r=>r.tech==t),base=ex.length?Math.max(...ex.map(p=>p.x||0))+280:0,mn=Math.min(...mine.map(r=>r.x||0));mine.forEach(r=>r.x=(r.x||0)-mn+base)});
 S.projects.push(...nv);S.tech=nv[0].tech;sel=null;save();tabs();panel();render();fit();
