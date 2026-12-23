@@ -49,6 +49,7 @@ h1{margin:0 6px 0 2px}button:focus-visible,input:focus-visible,select:focus-visi
 .who{display:flex;gap:10px;align-items:center;margin:6px 0}.who img{width:36px;height:36px;border-radius:50%;flex:none}.who span{flex:1;min-width:0;overflow-wrap:anywhere}.who small{display:block;color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 #gate{position:absolute;inset:0;z-index:10;display:grid;place-items:center;overflow:auto;padding:16px;background:radial-gradient(ellipse at 50% 35%,#171b42,#05060f 70%)}#gate[hidden]{display:none}#gate form{width:360px;max-width:100%;background:rgba(14,16,36,.95);border:1px solid var(--line);border-radius:16px;padding:22px}#gate h2{font-size:22px;margin:0 0 14px}#gate label{display:block;font-size:13px;color:var(--muted);margin:14px 0 4px}#gate select,#gate input{width:100%;min-height:44px;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}#gate .btn{width:100%;min-height:44px;margin-top:16px}#gate p{font-size:13px;color:var(--muted);margin:12px 0 0}#gate .er{color:var(--c1)}
 body.gated header>:not(.brand){visibility:hidden}
+body.ro #add,body.ro #tadd,body.ro #tren,body.ro #panel :is(#del,#at,#nt,#as,#ns,#t1,#t2,#t3,.x){display:none}body.ro #panel :disabled{opacity:1;-webkit-text-fill-color:var(--text);cursor:default}
 #auth{position:absolute;inset:0;z-index:10;display:grid;place-items:center;overflow:auto;padding:16px;background:radial-gradient(ellipse at 50% 35%,#171b42,#05060f 70%)}#auth[hidden]{display:none}#auth form{width:360px;max-width:100%;background:rgba(14,16,36,.95);border:1px solid var(--line);border-radius:16px;padding:22px}#auth h2{font-size:22px;margin:0 0 14px}#auth label{display:block;font-size:13px;color:var(--muted);margin:14px 0 4px}#auth select,#auth input{width:100%;min-height:44px;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}#auth .btn{width:100%;min-height:44px;margin-top:16px}#auth p{font-size:13px;color:var(--muted);margin:12px 0 0}#auth .er{color:var(--c1)}
 .lk{background:none;border:0;padding:4px 0;color:var(--c2);cursor:pointer;text-decoration:underline;font-size:14px}#cfg section input,#cfg section select{min-height:40px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}#cfg section input{width:100%}#cfg section label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}#cfg .er{color:var(--c1)}
 </style>
@@ -129,7 +130,7 @@ for(const id in refs){if(id=="rings")continue;const p=by(id),r=refs[id],q=pos(p)
 if(r.line){const t=pos(by(p.parent));r.line.setAttribute("x1",t.x);r.line.setAttribute("y1",t.y);r.line.setAttribute("x2",q.x);r.line.setAttribute("y2",q.y)}}}
 svg.addEventListener("pointerdown",e=>{pan={sx:e.clientX,sy:e.clientY,vx:V.x,vy:V.y};svg.setPointerCapture(e.pointerId)});
 svg.addEventListener("pointermove",e=>{
-if(drag){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>5)drag.moved=true;if(!drag.moved)return;
+if(drag){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>5)drag.moved=true;if(stop)drag.moved=false;if(!drag.moved)return;
 const p=drag.p,w=W(e);
 if(mae(p)){const tp=pos(mae(p)),dy=(w.y-tp.y)/TILT,d=Math.hypot(w.x-tp.x,dy);p.ang=Math.atan2(dy,w.x-tp.x);let b=0;RAD.forEach((r,i)=>{if(Math.abs(r-d)<Math.abs(RAD[b]-d))b=i});p.urgency=b;const t=dropT(p,w);S.projects.forEach(m=>{const r=refs[m.id];if(r&&!m.parent)r.g.style.filter=t&&t.id==m.id?"brightness(1.8)":""})}else{p.x=w.x;p.y=w.y}
 update()}
@@ -183,6 +184,7 @@ P.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:
 <div class="steps">${N.map((n,i)=>`<button class="st${i==step?" on":i<step?" ok":""}" data-s="${i}"><b>${i+1}</b>${n}</button>`).join("")}</div>${b}
 <div style="display:flex;gap:6px;margin-top:16px"><button class="btn" id="pv"${step?"":" disabled"}>← Anterior</button><button class="btn" id="nx"${step<N.length-1?"":" disabled"} style="margin-left:auto">Seguinte →</button></div>
 <div style="margin-top:14px"><button class="btn d" id="del">${delArm==p.id?"Clica outra vez para apagar"+(kk.length?" (e "+kk.length+" sub-projetos)":""):"Apagar"}</button></div>`;
+if(stop)P.querySelectorAll("input,select,textarea").forEach(e=>e.disabled=true);
 const on=(id,ev,fn)=>{const e=P.querySelector(id);if(e)e[ev]=fn},ch=()=>{save();render()};
 on("#cl","onclick",()=>{sel=null;panel();render()});
 on("#pv","onclick",()=>{step--;panel()});on("#nx","onclick",()=>{step++;panel()});
@@ -245,6 +247,8 @@ const stt=(t,c)=>{STT.textContent=t;STT.className=c||""};
 let toT=0;function toast(txt,btns,ms){clearTimeout(toT);TO.textContent="";const m=document.createElement("span");m.textContent=txt;TO.append(m);btns.forEach(([l,f])=>{const b=document.createElement("button");b.className="btn";b.textContent=l;b.onclick=()=>{TO.hidden=true;f()};TO.append(b)});TO.hidden=false;if(ms)toT=setTimeout(()=>TO.hidden=true,ms)}
 /* known = último estado conhecido na base, por documento; só se grava o que difere dele */
 const known={techs:{},projects:{}},ack={};let syT=0,busy=false,again=false,stop=false;
+/* só consulta (ou gravação recusada): fecha todas as formas de editar, não só a gravação */
+function setStop(){stop=true;document.body.classList.add("ro");panel()}
 /* a posição na órbita muda a cada instante, por isso só se guarda a0 (posição largada) */
 function body(p){const o={...p};if("ang"in o){if(p.a0==null)p.a0=p.ang||0;o.a0=p.a0;delete o.ang}return JSON.parse(js(o))}
 function queueSync(ms){if(stop)return;stt("A guardar…");clearTimeout(syT);syT=setTimeout(sync,ms||600)}
@@ -261,8 +265,8 @@ catch(e){err=e||{}}
 busy=false;
 if(!err){if(again){again=false;queueSync(100)}else stt("● Guardado, partilhado","ok");return}
 again=false;
-if(err.code=="invalid_argument"||err.code=="revoked"||err.code=="not_granted"){stop=true;stt("⚠ Só leitura: alterações não gravadas","bad")}
-else if(err.code=="quota_exceeded"){stop=true;stt("⚠ Base de dados cheia: alterações não gravadas","bad")}
+if(err.code=="invalid_argument"||err.code=="revoked"||err.code=="not_granted"){setStop();stt("⚠ Só leitura: alterações não gravadas","bad")}
+else if(err.code=="quota_exceeded"){setStop();stt("⚠ Base de dados cheia: alterações não gravadas","bad")}
 else{queueSync(5000);stt("⚠ Por guardar, a tentar de novo…","bad")}}
 /* junta o que chega dos outros sem perder o que aqui ainda não foi gravado */
 function merge(c,snap){const seen={};let ch=false;
@@ -289,11 +293,11 @@ S.projects=[];S.techs=[];sel=null;COL.forEach(c=>merge(c,first[c]));
 if(!S.techs.length)S.techs=[{id:1,name:"Técnico A"},{id:2,name:"Técnico B"}];
 stt("● Guardado, partilhado","ok");if(!S.techs.some(t=>t.id==S.tech))S.tech=S.techs[0].id;tabs();
 const u=await Promise.race([uP,new Promise(r=>setTimeout(r,8000))]);
-if(u){me=(VW&&VW.id)||null;if(await u.can("data.write")===false){stop=true;stt("Só leitura","bad")}}
+if(u){me=(VW&&VW.id)||null;if(await u.can("data.write")===false){setStop();stt("Só leitura","bad")}}
 LD.hidden=true;if(ls("mapa-sair")||(!stop&&!mineT()))gate();else enter()};
 COL.forEach(c=>DB.collection(c).onSnapshot(s=>{if(s.metadata.hasPendingWrites)return;
 if(!live){if(!s.metadata.fromCache){first[c]=s;ready()}return}
-if(merge(c,s))refresh()},()=>{clearTimeout(tm);if(live){stop=true;stt("⚠ Ligação perdida: recarrega a página","bad")}else local("⚠ Sem ligação: a gravar só neste browser")}))}
+if(merge(c,s))refresh()},()=>{clearTimeout(tm);if(live){setStop();stt("⚠ Ligação perdida: recarrega a página","bad")}else local("⚠ Sem ligação: a gravar só neste browser")}))}
 const now=()=>Date.now(),dropT=(p,w)=>S.projects.find(q=>!q.parent&&q.tech==p.tech&&q.id!=p.parent&&Math.hypot(pos(q).x-w.x,pos(q).y-w.y)<60);
 const own=p=>(p.log||[]).reduce((a,l)=>a+l.ms,0)+(p.acc||0)+(p.run?now()-p.run:0),tot=p=>own(p)+kids(p).reduce((a,k)=>a+own(k),0),runs=p=>p.run||kids(p).some(k=>k.run);
 const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},hm=ms=>{const m=Math.round(ms/60000);return m<1?(ms?"menos de 1 min":"0 min"):m<60?m+" min":Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")+" min"};
@@ -327,7 +331,7 @@ function xfOpen(){TOT.hidden=true;
 const ps0=S.projects.find(p=>p.id==sel),rt=ps0?(ps0.parent?by(ps0.parent):ps0):null;
 const old=(()=>{try{const a=JSON.parse(localStorage.getItem("mapa-v2")||"null"),b=JSON.parse(localStorage.getItem("mapa-projetos")||"null"),o=a&&a.projects&&a.projects.length?a:b;return o&&Array.isArray(o.projects)?o.projects:[]}catch(e){return[]}})();
 XF.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>Transferir projetos</b><button class="btn" id="xc">Fechar</button></div><label>1 · Exportar: o que queres enviar?</label><select id="xs">${rt?`<option value="p">Projeto selecionado: ${esc(rt.name)} (com sub-projetos)</option>`:""}<option value="t">Todos os projetos de ${esc(curT().name)}</option><option value="a">Tudo (todos os técnicos)</option></select><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="xt"> Incluir registos de tempo</label><div style="margin-top:8px;display:flex;gap:6px"><button class="btn p" id="xg">Gerar código</button><button class="btn" id="xcp">Copiar</button>${DL?`<button class="btn" id="xbk">Cópia de segurança (.txt)</button>`:""}</div><textarea id="xo" readonly placeholder="O código aparece aqui. Envia-o por email ou mensagem." style="margin-top:8px"></textarea><hr><label>2 · Importar: cola o código recebido</label><textarea id="xi" placeholder="Cola aqui o código (começa por MAPA1:)"></textarea><input type="file" id="xf2" accept=".txt,.json" style="margin-top:6px;font-size:12px"><label>Atribuir a</label><select id="xd"><option value="cur">${esc(curT().name)} (ou pelos técnicos do código, se tiver vários)</option><option value="auto">Pelos técnicos do código (cria se não existirem)</option>${S.techs.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select><button class="btn p" id="xim" style="margin-top:8px">Importar</button>${old.length?`<hr><label>Mapa piloto encontrado neste browser: ${old.length} projeto(s)</label><button class="btn" id="xold">Recuperar para ${esc(curT().name)}</button>`:""}<div class="msg" id="xm"></div>`;
-XF.hidden=false;const q=s=>XF.querySelector(s),on=(id,ev,fn)=>{const e=q(id);if(e)e[ev]=fn};
+if(stop){let e=XF.querySelector("hr");while(e&&e.id!="xm"){const n=e.nextElementSibling;e.remove();e=n}}XF.hidden=false;const q=s=>XF.querySelector(s),on=(id,ev,fn)=>{const e=q(id);if(e)e[ev]=fn};
 on("#xc","onclick",()=>XF.hidden=true);
 on("#xg","onclick",()=>{const v=q("#xs").value,l=v=="p"&&rt?S.projects.filter(p=>p.id==rt.id||p.parent==rt.id):v=="t"?S.projects.filter(p=>p.tech==S.tech):S.projects,keep=q("#xt").checked,out=l.map(p=>pack(p,S.techs,keep));q("#xo").value=enc(JSON.stringify({app:"mapa-projetos",v:3,projects:out}));q("#xm").textContent=out.length+" projeto(s)/sub-projeto(s) no código. Copia e envia."});
 on("#xcp","onclick",async()=>{const ta=q("#xo");if(!ta.value)return;ta.select();try{await navigator.clipboard.writeText(ta.value);q("#xm").textContent="Copiado."}catch(e){let ok=false;try{ok=document.execCommand("copy")}catch(_){}q("#xm").textContent=ok?"Copiado.":"O texto está selecionado: usa Ctrl+C."}});
